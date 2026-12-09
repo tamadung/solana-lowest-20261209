@@ -7,17 +7,26 @@ UTF-8 text, 1-180 characters, not only whitespace.
 """
 
 import os
+import re
 import sys
 
+# Words the judge brief rules out: a bold call has no caveats or maybes
+# (brief criterion 3). Any future edit that reintroduces one must fail
+# loudly here instead of shipping a hedged entry.
+HEDGE_WORDS = frozenset((
+    "maybe", "could", "might", "possibly", "perhaps", "likely",
+    "around", "between", "range", "if", "unless",
+))
+
 ENTRY = (
-    "SOL bottoms at $56.40 in the next 24 hours \u2014 the sell-off retests "
+    "SOL bottoms at $56.40 in the next 24 hours \u2014 retesting "
     "the $56 support that held on 6 December after $32.76M of DeFi "
     "liquidations."
 )
 
 
 def validate(text):
-    """Check the entry against the competition gate."""
+    """Check the entry against the competition gate and judge brief."""
     if not text or not text.strip():
         raise ValueError("entry is empty or only whitespace")
     if text != text.strip():
@@ -25,6 +34,10 @@ def validate(text):
     if not 1 <= len(text) <= 180:
         raise ValueError("entry length %d outside 1-180 characters" % len(text))
     text.encode("utf-8")  # raises if not valid UTF-8-encodable
+    hedges = HEDGE_WORDS & set(re.findall(r"[a-z]+", text.lower()))
+    if hedges:
+        raise ValueError("entry hedges with %s; brief requires one bold "
+                         "call, no caveats/maybes" % sorted(hedges))
     if "$56.40" not in text:
         raise ValueError("entry lacks the headline lowest-price call $56.40")
     if text.count("$56.40") != 1:
@@ -69,7 +82,7 @@ def main():
                              "from ENTRY (newline or encoding drift)")
     written = written_bytes.decode("utf-8")
     assert written == ENTRY, "round-trip mismatch: file differs from ENTRY"
-    assert len(written) == 141, "unexpected entry length %d" % len(written)
+    assert len(written) == 130, "unexpected entry length %d" % len(written)
     print("Wrote %s (%d characters)" % (out_path, len(written)))
     print(ENTRY)
     return 0

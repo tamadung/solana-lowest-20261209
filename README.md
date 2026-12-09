@@ -5,10 +5,10 @@
 [![reward](https://make.fun/badge/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b/tamadung/solana-lowest-20261209/reward.svg)](https://make.fun/bounty/u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b?utm_source=github&utm_medium=readme&utm_campaign=u-hazel-puffin-53-prediction-solana-s-lowest-price-in-69a8448b)
 
 A tight one-line Solana lowest-price call for the next 24 hours, for the
-make.fun bounty. The program writes the prediction (141 characters) to
+make.fun bounty. The program writes the prediction (130 characters) to
 `/output/entry.txt` and prints it:
 
-> SOL bottoms at $56.40 in the next 24 hours — the sell-off retests the $56 support that held on 6 December after $32.76M of DeFi liquidations.
+> SOL bottoms at $56.40 in the next 24 hours — retesting the $56 support that held on 6 December after $32.76M of DeFi liquidations.
 
 Built from live market data (9 Dec 2026 ~00:07 UTC, CoinGecko): SOL $59.75,
 +1.14% over 24h, 7-day low $56.57 on 6 December, 24h range $58.63–$61.09.
